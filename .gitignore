@@ -1,0 +1,4 @@
+tmp/
+.playwright-mcp/
+config/monitor.config.json
+config/example.config.json

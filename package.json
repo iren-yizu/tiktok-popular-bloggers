@@ -1,0 +1,9 @@
+{
+  "name": "tiktok-feishu-monitor-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "monitor": "node scripts/run-daily-profile-monitor.mjs --config config/monitor.config.json",
+    "check": "node scripts/check-monitor-env.mjs --config config/monitor.config.json"
+  }
+}

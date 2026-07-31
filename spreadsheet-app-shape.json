@@ -1,0 +1,1360 @@
+{
+  "workbook": {
+    "own": [
+      "event",
+      "_ANs",
+      "_ANS",
+      "workbookRangeManager",
+      "drawingManager",
+      "vmlManager",
+      "commentManager",
+      "pivotTableManager",
+      "cellExtendedManager",
+      "worksheetManager",
+      "externalDataManager",
+      "externalLinkManager",
+      "definedNameManager",
+      "tableManager",
+      "fixedSheet",
+      "tableStyleManager",
+      "_ANT",
+      "_cYz",
+      "dirtyRangesTrackers",
+      "namedCellStyleManager",
+      "_ANt"
+    ],
+    "protoNames": [
+      "reInit",
+      "getWorkbookProperties",
+      "setWorkbookProperties",
+      "getCalculateProperties",
+      "setCalculateProperties",
+      "getTheme",
+      "setTheme",
+      "getWorkbookProtection",
+      "setWorkbookProtection",
+      "getDefaultXfs",
+      "setDefaultXf",
+      "insertDimension",
+      "deleteDimension",
+      "getDefaultRowHeight",
+      "getFixedSheetList",
+      "setFileSharing",
+      "getFileSharing",
+      "_ANV",
+      "activeSheetId",
+      "activeSheet"
+    ],
+    "children": {
+      "event": {
+        "type": "object",
+        "keys": [
+          "_AmH",
+          "_Ami",
+          "_Amj",
+          "_AmJ",
+          "_Amk",
+          "_AmK",
+          "_Aml",
+          "_AmL",
+          "_Amm",
+          "_Amn",
+          "_AmM",
+          "_AmN",
+          "_Amo",
+          "_AmO",
+          "_Amp",
+          "_cld",
+          "_AmP",
+          "_Amq",
+          "_AmQ",
+          "_Amr",
+          "_AmR",
+          "_Ams",
+          "_AmS",
+          "_Amt",
+          "_AmT",
+          "_Amu",
+          "_AmU",
+          "_Amv",
+          "_AmV",
+          "_Amw",
+          "_AmW",
+          "_Amx",
+          "_AmX",
+          "_Amy",
+          "_AmY",
+          "_Amz",
+          "_cbK",
+          "_cxy",
+          "onBeforeMutationRun",
+          "onAfterMutationRun"
+        ],
+        "proto": [
+          "reInit",
+          "_cXU",
+          "_cXv",
+          "_cXT",
+          "fireSheetLoaded",
+          "_cXV",
+          "fireChangeDiff",
+          "dispose",
+          "_blh",
+          "_blH"
+        ]
+      },
+      "_ANs": {
+        "type": "object",
+        "keys": [
+          "disableFilterSync"
+        ],
+        "proto": [
+          "clone"
+        ]
+      },
+      "_ANS": {
+        "type": "object",
+        "keys": [
+          "fullCalcOnLoad"
+        ],
+        "proto": [
+          "clone"
+        ]
+      },
+      "workbookRangeManager": {
+        "type": "object",
+        "keys": [
+          "_Ald"
+        ],
+        "proto": [
+          "addWorkbookRange",
+          "updateWorkbookRange",
+          "removeWorkbookRange",
+          "getWorkbookRangeBySheetId",
+          "getWorkbookRangeById",
+          "getWorkbookRangesByType",
+          "each",
+          "insertDimension",
+          "deleteDimension",
+          "getStringRepresentation",
+          "getAllWorkbookRanges",
+          "clear",
+          "setDataToMap"
+        ]
+      },
+      "drawingManager": {
+        "type": "object",
+        "keys": [
+          "drawingMap",
+          "_cxM"
+        ],
+        "proto": [
+          "addDrawing",
+          "removeDrawing",
+          "_cxn",
+          "hasDrawingWithCertainType",
+          "getDrawingById",
+          "getDrawingsByType",
+          "getDrawingsBySheetId",
+          "getDrawingsBySheetIdAndType",
+          "getDrawingsBySheetIdAndTypes",
+          "insertDimension",
+          "deleteDimension",
+          "isEmpty",
+          "_kN",
+          "_AlC"
+        ]
+      },
+      "vmlManager": {
+        "type": "object",
+        "keys": [
+          "vmlShapeMap",
+          "sheetVmlMap",
+          "_cgK",
+          "_xP"
+        ],
+        "proto": [
+          "getVmlShapeIdByCommentId",
+          "getNoteVmlShapesBySheet",
+          "_cgl",
+          "_cgL",
+          "_cgm",
+          "_cgM",
+          "getVmlShapeById",
+          "getVmlShapeDataById",
+          "_cgn",
+          "_xq"
+        ]
+      },
+      "commentManager": {
+        "type": "object",
+        "keys": [
+          "_kn"
+        ],
+        "proto": [
+          "_Ccq",
+          "_Ccp",
+          "_CcP",
+          "getCommentGroupByGroupId",
+          "getCommentGroupByPosition",
+          "_cJV",
+          "getCommentGroupsBySheetId",
+          "each",
+          "_cJv",
+          "getVmlNoteContent",
+          "insertDimension",
+          "deleteDimension",
+          "_kN"
+        ]
+      },
+      "pivotTableManager": {
+        "type": "object",
+        "keys": [
+          "_AOq",
+          "_AlD",
+          "_AOQ",
+          "_AOr",
+          "_AOR",
+          "_KN"
+        ],
+        "proto": [
+          "getPivotTable",
+          "getPivotCache",
+          "getAllPivotTablesOrProperties",
+          "isTableMapEmpty",
+          "addPivotTable",
+          "_cyo",
+          "_cee",
+          "updatePivotTable",
+          "_cyK",
+          "getPivotCacheRelatedPivotTable",
+          "getAllPivotCache",
+          "getAllPivotTable",
+          "getPivotCacheSourceRanges",
+          "getPivotCacheSheetId",
+          "getSourceRangeFromCache",
+          "getActiveSheetPivotTables",
+          "getPivotTableErrorAtCell",
+          "_AOs",
+          "_AOS",
+          "_AOt",
+          "_AOT"
+        ]
+      },
+      "cellExtendedManager": {
+        "type": "object",
+        "keys": [
+          "_ALh",
+          "_ALH",
+          "_ALi",
+          "_ALj",
+          "handleChangeDiff",
+          "_ALJ",
+          "workbookReference"
+        ],
+        "proto": [
+          "clearCellExtendedValueGrid",
+          "register",
+          "deserialize",
+          "serialize",
+          "_cgo",
+          "getExtendedValuesByType",
+          "hasExtendedValuesByType",
+          "_cgO",
+          "getCellExtendedValueGrid",
+          "getCellExtendedValueAtPosition",
+          "_cgN",
+          "_ALk"
+        ]
+      },
+      "worksheetManager": {
+        "type": "object",
+        "keys": [
+          "sheetList",
+          "_AFR",
+          "getSheetNameBySheetId",
+          "workbookReference",
+          "_Ans"
+        ],
+        "proto": [
+          "createSheet",
+          "insertSheet",
+          "deleteSheetBySheetId",
+          "moveSheet",
+          "getSheetList",
+          "getSheetListBySheetType",
+          "getSheetIdList",
+          "getSheetNameList",
+          "getDisplayedSheetList",
+          "getSheetBySheetId",
+          "getSheetBySheetIndex",
+          "getSheetBySheetName",
+          "getSheetIdBySheetIndex",
+          "getSheetIndexBySheetId",
+          "getSheetIdsAmongTwoSheets",
+          "isSheetAmongTwoSheets",
+          "hasSheetId",
+          "hasSheetName",
+          "getNextDisplayedSheetIdBySheetId",
+          "reInitSheetBySheetId",
+          "replaceSheetAtIndex",
+          "clearSheets",
+          "getStringRepresentation",
+          "dispose",
+          "_AnS",
+          "sheetCount",
+          "activeSheetId"
+        ]
+      },
+      "externalDataManager": {
+        "type": "object",
+        "keys": [
+          "getExternalDataSourceByCellAddress",
+          "_cXW",
+          "workbookReference",
+          "_AMa",
+          "_AmZ"
+        ],
+        "proto": [
+          "clear",
+          "_cXr",
+          "_cXR",
+          "deleteDimension",
+          "insertDimension",
+          "_cXt",
+          "_cyE",
+          "getExternalDataSourceDataById",
+          "getExternalDataResult",
+          "getAffectedRanges",
+          "_cyF",
+          "_cyg",
+          "_AMA",
+          "_AMb",
+          "_AMB",
+          "_AMc"
+        ]
+      },
+      "externalLinkManager": {
+        "type": "object",
+        "keys": [
+          "_ko",
+          "_kO"
+        ],
+        "proto": [
+          "addExternalLink",
+          "_cyG",
+          "getByIndex",
+          "_cyH",
+          "_cyi"
+        ]
+      },
+      "definedNameManager": {
+        "type": "object",
+        "keys": [
+          "_Km",
+          "_KM",
+          "_Kn",
+          "_KN"
+        ],
+        "proto": [
+          "add",
+          "update",
+          "remove",
+          "getByName",
+          "getById",
+          "getDefinedNames",
+          "_cXA",
+          "_Ko",
+          "_KO"
+        ]
+      },
+      "tableManager": {
+        "type": "object",
+        "keys": [
+          "_AlD",
+          "_Ale"
+        ],
+        "proto": [
+          "getTableListBySheetId",
+          "getTableById",
+          "_cyn",
+          "getTableRangesBySheetId",
+          "addTable",
+          "updateTable",
+          "deleteTable",
+          "insertDimension",
+          "deleteDimension",
+          "each",
+          "eachBySheetId",
+          "tableList"
+        ]
+      },
+      "fixedSheet": {
+        "type": "object",
+        "keys": [],
+        "proto": [
+          "length",
+          "at",
+          "concat",
+          "copyWithin",
+          "fill",
+          "find",
+          "findIndex",
+          "findLast",
+          "findLastIndex",
+          "lastIndexOf",
+          "pop",
+          "push",
+          "reverse",
+          "shift",
+          "unshift",
+          "slice",
+          "sort",
+          "splice",
+          "includes",
+          "indexOf",
+          "join",
+          "keys",
+          "entries",
+          "values",
+          "forEach",
+          "filter",
+          "flat",
+          "flatMap",
+          "map",
+          "every",
+          "some",
+          "reduce",
+          "reduceRight",
+          "toReversed",
+          "toSorted",
+          "toSpliced",
+          "with",
+          "toLocaleString",
+          "toString"
+        ]
+      },
+      "tableStyleManager": {
+        "type": "object",
+        "keys": [
+          "tableStyleMap"
+        ],
+        "proto": [
+          "removeTableStyle",
+          "updateTableStyle",
+          "getTableStyleById",
+          "addTableStyle"
+        ]
+      },
+      "_ANT": {
+        "type": "object",
+        "keys": [
+          "0"
+        ],
+        "proto": [
+          "length",
+          "at",
+          "concat",
+          "copyWithin",
+          "fill",
+          "find",
+          "findIndex",
+          "findLast",
+          "findLastIndex",
+          "lastIndexOf",
+          "pop",
+          "push",
+          "reverse",
+          "shift",
+          "unshift",
+          "slice",
+          "sort",
+          "splice",
+          "includes",
+          "indexOf",
+          "join",
+          "keys",
+          "entries",
+          "values",
+          "forEach",
+          "filter",
+          "flat",
+          "flatMap",
+          "map",
+          "every",
+          "some",
+          "reduce",
+          "reduceRight",
+          "toReversed",
+          "toSorted",
+          "toSpliced",
+          "with",
+          "toLocaleString",
+          "toString"
+        ]
+      },
+      "_cYz": {
+        "type": "number",
+        "value": "18.67"
+      },
+      "dirtyRangesTrackers": {
+        "type": "object",
+        "keys": [
+          "_AFt",
+          "_AmF",
+          "_Amg",
+          "_AmG",
+          "_ym"
+        ],
+        "proto": [
+          "getFormulaTracker",
+          "getDvTracker",
+          "getCfTracker",
+          "getPivotTracker",
+          "getUnresolvedSheetNameReferencesBySheetName",
+          "deleteDimension",
+          "insertDimension",
+          "deleteSheet",
+          "_Amh",
+          "_ALk"
+        ]
+      },
+      "namedCellStyleManager": {
+        "type": "object",
+        "keys": [
+          "_AjG",
+          "_Ajh"
+        ],
+        "proto": [
+          "_cxV",
+          "_cxw",
+          "_cxW",
+          "getNamedCellStyleById",
+          "_cxX"
+        ]
+      },
+      "_ANt": {
+        "type": "object",
+        "keys": [
+          "themeElements"
+        ],
+        "proto": [
+          "getThemeColor"
+        ]
+      }
+    }
+  },
+  "dataCenterService": {
+    "own": [
+      "_Rj",
+      "_AlE",
+      "_Alf",
+      "dataFlowController"
+    ],
+    "protoNames": [
+      "init",
+      "getIsLoaded",
+      "getIsFetching",
+      "finishLoading",
+      "loadSheetData",
+      "resetLoadSheetStatus",
+      "loaderManager"
+    ],
+    "children": {
+      "_Rj": {
+        "type": "object",
+        "keys": [
+          "event",
+          "_ANs",
+          "_ANS",
+          "workbookRangeManager",
+          "drawingManager",
+          "vmlManager",
+          "commentManager",
+          "pivotTableManager",
+          "cellExtendedManager",
+          "worksheetManager",
+          "externalDataManager",
+          "externalLinkManager",
+          "definedNameManager",
+          "tableManager",
+          "fixedSheet",
+          "tableStyleManager",
+          "_ANT",
+          "_cYz",
+          "dirtyRangesTrackers",
+          "namedCellStyleManager",
+          "_ANt"
+        ],
+        "proto": [
+          "reInit",
+          "getWorkbookProperties",
+          "setWorkbookProperties",
+          "getCalculateProperties",
+          "setCalculateProperties",
+          "getTheme",
+          "setTheme",
+          "getWorkbookProtection",
+          "setWorkbookProtection",
+          "getDefaultXfs",
+          "setDefaultXf",
+          "insertDimension",
+          "deleteDimension",
+          "getDefaultRowHeight",
+          "getFixedSheetList",
+          "setFileSharing",
+          "getFileSharing",
+          "_ANV",
+          "activeSheetId",
+          "activeSheet"
+        ]
+      },
+      "_AlE": {
+        "type": "function",
+        "source": "e=>{var{insertDeleteSheets:t,mutationSource:n}=e;if(n===k.Z.Offline)for(var i of t)!(i.type!==eA.SI.Delete||!i.nextSheetId||this.dataFlowController.loadSheetSta"
+      },
+      "_Alf": {
+        "type": "function",
+        "source": "e=>{this._Rj.event.fireSheetLoaded({sheetId:e});try{(0,tf.v)(this._Rj,e)}catch(t){n.g.log?.warn(`\\u4F9D\\u8D56\\u5173\\u7CFB\\u6821\\u9A8C\\u5931\\u8D25: ${t?.message}"
+      },
+      "dataFlowController": {
+        "type": "object",
+        "keys": [
+          "disposedStore",
+          "_AVM",
+          "_AVn",
+          "_AVN",
+          "_AVo",
+          "_AVO",
+          "_AVp",
+          "_AVP",
+          "_AVq",
+          "_AVQ",
+          "_AVr",
+          "_AVR",
+          "_AVs",
+          "_AVS",
+          "_AVt",
+          "_AVT",
+          "_AVu",
+          "_AVU",
+          "_AVv",
+          "_AVV",
+          "_btb",
+          "_AVm"
+        ],
+        "proto": [
+          "destroy",
+          "loadDocumentData",
+          "loadSheetData",
+          "supplementalLoadSheetData",
+          "loopFetchVersionData",
+          "loadSheetStatus",
+          "onDataVersionChange",
+          "events",
+          "dataCenter"
+        ]
+      }
+    }
+  },
+  "view": {
+    "own": [
+      "disposedStore",
+      "_cpM",
+      "_BSO",
+      "workbook",
+      "_bCW",
+      "_chz",
+      "_chZ",
+      "_cHa",
+      "_cHA",
+      "_cHb",
+      "_cHB",
+      "_cHc",
+      "_cHC",
+      "onFocusViewEmitter",
+      "_bbu",
+      "onSelectionChange",
+      "onBeforeInitCanvas",
+      "onAfterInitCanvas",
+      "onBeforeFirstRender",
+      "onAfterFirstRender",
+      "onBeforeRenderSheet",
+      "onAfterRenderSheet",
+      "onBeforeClearView",
+      "onAfterClearView",
+      "onFocusView",
+      "_bXH",
+      "viewEvent",
+      "instantiationService",
+      "sheetStatus",
+      "dataCallView",
+      "mutexManagement",
+      "spreadsheetView",
+      "canvas",
+      "_cHd"
+    ],
+    "protoNames": [
+      "initCanvas",
+      "initLevel2"
+    ],
+    "children": {
+      "disposedStore": {
+        "type": "object",
+        "keys": [
+          "toDisposeSet",
+          "isDisposeState"
+        ],
+        "proto": [
+          "dispose",
+          "clear",
+          "add"
+        ]
+      },
+      "_cpM": {
+        "type": "boolean",
+        "value": "false"
+      },
+      "_BSO": {
+        "type": "boolean",
+        "value": "false"
+      },
+      "workbook": {
+        "type": "object",
+        "keys": [
+          "event",
+          "_ANs",
+          "_ANS",
+          "workbookRangeManager",
+          "drawingManager",
+          "vmlManager",
+          "commentManager",
+          "pivotTableManager",
+          "cellExtendedManager",
+          "worksheetManager",
+          "externalDataManager",
+          "externalLinkManager",
+          "definedNameManager",
+          "tableManager",
+          "fixedSheet",
+          "tableStyleManager",
+          "_ANT",
+          "_cYz",
+          "dirtyRangesTrackers",
+          "namedCellStyleManager",
+          "_ANt"
+        ],
+        "proto": [
+          "reInit",
+          "getWorkbookProperties",
+          "setWorkbookProperties",
+          "getCalculateProperties",
+          "setCalculateProperties",
+          "getTheme",
+          "setTheme",
+          "getWorkbookProtection",
+          "setWorkbookProtection",
+          "getDefaultXfs",
+          "setDefaultXf",
+          "insertDimension",
+          "deleteDimension",
+          "getDefaultRowHeight",
+          "getFixedSheetList",
+          "setFileSharing",
+          "getFileSharing",
+          "_ANV",
+          "activeSheetId",
+          "activeSheet"
+        ]
+      },
+      "_bCW": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO",
+          "_listeners",
+          "_Bp"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_chz": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_chZ": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHa": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHA": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO",
+          "_listeners",
+          "_Bp"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHb": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHB": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO",
+          "_listeners",
+          "_Bp"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHc": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_cHC": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "onFocusViewEmitter": {
+        "type": "object",
+        "keys": [
+          "_Bo",
+          "_BN",
+          "_BO",
+          "_listeners"
+        ],
+        "proto": [
+          "fire",
+          "dispose",
+          "event"
+        ]
+      },
+      "_bbu": {
+        "type": "number",
+        "value": "1"
+      },
+      "onSelectionChange": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onBeforeInitCanvas": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onAfterInitCanvas": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onBeforeFirstRender": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onAfterFirstRender": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onBeforeRenderSheet": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onAfterRenderSheet": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onBeforeClearView": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onAfterClearView": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "onFocusView": {
+        "type": "function",
+        "source": "(t,e,i,n)=>{void 0===n&&(n=0),this._listeners||(this._listeners=new a);var r,o=this._listeners.isEmpty();o&&this._BN?.onFirstListenerAdd&&this._BN.onFirstListen"
+      },
+      "_bXH": {
+        "type": "object",
+        "keys": [
+          "0"
+        ],
+        "proto": [
+          "length",
+          "at",
+          "concat",
+          "copyWithin",
+          "fill",
+          "find",
+          "findIndex",
+          "findLast",
+          "findLastIndex",
+          "lastIndexOf",
+          "pop",
+          "push",
+          "reverse",
+          "shift",
+          "unshift",
+          "slice",
+          "sort",
+          "splice",
+          "includes",
+          "indexOf",
+          "join",
+          "keys",
+          "entries",
+          "values",
+          "forEach",
+          "filter",
+          "flat",
+          "flatMap",
+          "map",
+          "every",
+          "some",
+          "reduce",
+          "reduceRight",
+          "toReversed",
+          "toSorted",
+          "toSpliced",
+          "with",
+          "toLocaleString",
+          "toString"
+        ]
+      },
+      "viewEvent": {
+        "type": "object",
+        "keys": [
+          "_Ja",
+          "_JA",
+          "_Jb",
+          "onClick",
+          "_cOU",
+          "_cOv"
+        ],
+        "proto": [
+          "_cOV",
+          "_cOw",
+          "_cOW",
+          "dispose"
+        ]
+      },
+      "instantiationService": {
+        "type": "object",
+        "keys": [
+          "hookRegistry",
+          "commonHookList",
+          "innerService",
+          "strictMode",
+          "hierarchyNode"
+        ],
+        "proto": [
+          "getHierarchyNode",
+          "createChild",
+          "addChild",
+          "attachToParent",
+          "getParent",
+          "addService",
+          "createInstance",
+          "invokeFunction",
+          "dispose",
+          "has",
+          "getClass",
+          "addHook",
+          "addCommonHook",
+          "mergeTo",
+          "addServiceHook",
+          "resolveAndCreateInstance",
+          "executePostHooks",
+          "executeCommonPostHooks",
+          "executePostDecorator",
+          "alignArgs",
+          "tryToCacheServiceInstance",
+          "getServiceInstanceOrDescriptor",
+          "getAllServiceInstanceOrDescriptors",
+          "createAndCacheServiceInstance",
+          "resolveDependencyGraph",
+          "createServiceInstanceFromGraph",
+          "getOrCreateServiceInstance",
+          "getOrCreateServiceInstances",
+          "createServiceInstanceWithOwner",
+          "createServiceInstance"
+        ]
+      },
+      "sheetStatus": {
+        "type": "object",
+        "keys": [
+          "_Rj",
+          "_Fm",
+          "getAppEditable",
+          "sheetsStatus",
+          "rangesStatus",
+          "highWaterStatus",
+          "frozenStatus",
+          "statusChecker",
+          "authRangeChecker",
+          "privateRangeChecker",
+          "shutDownStatus",
+          "tempStatus",
+          "bigDataStatus",
+          "workbookStatus",
+          "anonymousViewStatus"
+        ],
+        "proto": []
+      },
+      "dataCallView": {
+        "type": "object",
+        "keys": [
+          "disposedStore",
+          "formulaDisplay",
+          "_ALw",
+          "workbook",
+          "_ALQ",
+          "_ALr",
+          "_ALR",
+          "_ALs",
+          "_ALS",
+          "_ALt",
+          "_ALT",
+          "_ALu",
+          "_ALU",
+          "_ALv",
+          "_ALV",
+          "handleChangeDiff",
+          "_Cgz",
+          "_CgZ",
+          "onInsertDeleteRow",
+          "onInsertDeleteCol",
+          "onSetRowHeight",
+          "_CGA",
+          "_CGb",
+          "_CGB",
+          "onSetDimensionStyle",
+          "_chy",
+          "_Cgy",
+          "_ALW"
+        ],
+        "proto": [
+          "stop",
+          "start",
+          "_CgY",
+          "_CGc",
+          "_CGC",
+          "setRowHeight",
+          "_ALx",
+          "_ALX",
+          "_ALy",
+          "_ALY",
+          "_ALz",
+          "_ALZ",
+          "_Ama",
+          "_AmA",
+          "_Amb",
+          "_AmB",
+          "_Amc",
+          "_AmC"
+        ]
+      }
+    }
+  },
+  "sheetApiLoader": {
+    "own": [
+      "instantiationHook",
+      "selfInstantiationService",
+      "disposableId",
+      "params"
+    ],
+    "protoNames": [
+      "getModule"
+    ],
+    "children": {
+      "instantiationHook": {
+        "type": "object",
+        "keys": [
+          "hookRegistry"
+        ],
+        "proto": [
+          "addHook",
+          "executeHooks"
+        ]
+      },
+      "selfInstantiationService": {
+        "type": "object",
+        "keys": [
+          "hookRegistry",
+          "commonHookList",
+          "innerService",
+          "strictMode",
+          "hierarchyNode"
+        ],
+        "proto": [
+          "getHierarchyNode",
+          "createChild",
+          "addChild",
+          "attachToParent",
+          "getParent",
+          "addService",
+          "createInstance",
+          "invokeFunction",
+          "dispose",
+          "has",
+          "getClass",
+          "addHook",
+          "addCommonHook",
+          "mergeTo",
+          "addServiceHook",
+          "resolveAndCreateInstance",
+          "executePostHooks",
+          "executeCommonPostHooks",
+          "executePostDecorator",
+          "alignArgs",
+          "tryToCacheServiceInstance",
+          "getServiceInstanceOrDescriptor",
+          "getAllServiceInstanceOrDescriptors",
+          "createAndCacheServiceInstance",
+          "resolveDependencyGraph",
+          "createServiceInstanceFromGraph",
+          "getOrCreateServiceInstance",
+          "getOrCreateServiceInstances",
+          "createServiceInstanceWithOwner",
+          "createServiceInstance"
+        ]
+      },
+      "disposableId": {
+        "type": "string",
+        "value": "DynamicLoader"
+      },
+      "params": {
+        "type": "object",
+        "keys": [],
+        "proto": [
+          "length",
+          "at",
+          "concat",
+          "copyWithin",
+          "fill",
+          "find",
+          "findIndex",
+          "findLast",
+          "findLastIndex",
+          "lastIndexOf",
+          "pop",
+          "push",
+          "reverse",
+          "shift",
+          "unshift",
+          "slice",
+          "sort",
+          "splice",
+          "includes",
+          "indexOf",
+          "join",
+          "keys",
+          "entries",
+          "values",
+          "forEach",
+          "filter",
+          "flat",
+          "flatMap",
+          "map",
+          "every",
+          "some",
+          "reduce",
+          "reduceRight",
+          "toReversed",
+          "toSorted",
+          "toSpliced",
+          "with",
+          "toLocaleString",
+          "toString"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "own": [
+      "getMisschange",
+      "searchInPreview",
+      "deserializeRevision",
+      "serializeRevision",
+      "serializeSheetApiPayload",
+      "deserializeSheetApiResult",
+      "getFeatureLoaders",
+      "follow"
+    ],
+    "protoNames": [
+      "__defineGetter__",
+      "__defineSetter__",
+      "hasOwnProperty",
+      "__lookupGetter__",
+      "__lookupSetter__",
+      "isPrototypeOf",
+      "propertyIsEnumerable",
+      "toString",
+      "valueOf",
+      "__proto__",
+      "toLocaleString"
+    ],
+    "children": {
+      "getMisschange": {
+        "type": "function",
+        "source": "function g(e,t){return(0,i._)(function*(){for(var r=[],a=[],c=Object.assign({},e);;){var d,f,E,g=yield function(e){return(0,i._)(function*(){if(void 0!==e.revUp"
+      },
+      "searchInPreview": {
+        "type": "function",
+        "source": "function i(e,t){for(var{rowData:i}=n.g.SpreadsheetApp.preview.previewsheet.sheets[e].data,r=!1,o=0;o<i.length;o++)if(i[o])for(var a=0;a<i[o].values.length;a++){"
+      },
+      "deserializeRevision": {
+        "type": "function",
+        "source": "function g(e,t){void 0===t&&(t=!0),u.A.handleJankPathStack({moduleValue:\"revision\",actionValue:\"deserializeRevision\"});var n=r.toByteArray(e),i=t?d().inflate(n)"
+      },
+      "serializeRevision": {
+        "type": "function",
+        "source": "function m(e,t){void 0===t&&(t=!0),u.A.handleJankPathStack({moduleValue:\"revision\",actionValue:\"serializeRevision\"});try{n=o.Revision.serialize(e)}catch(t){thro"
+      },
+      "serializeSheetApiPayload": {
+        "type": "function",
+        "source": "function c(e){var t=o.e._CGV.encode(e,s.G.WrapperApiPayload),n=r().deflate(t,{level:5});return a.fromByteArray(n)}"
+      },
+      "deserializeSheetApiResult": {
+        "type": "function",
+        "source": "function l(e){var t=a.toByteArray(e),n=r().inflate(t);return o.e._CGV.decode(n,s.G.WrapperApiResult)}"
+      },
+      "getFeatureLoaders": {
+        "type": "function",
+        "source": "()=>{var t={};for(var e of s){var i=function(e){var i=\"symbol\"==typeof e?e.toString().replace(/^Symbol\\(|\\)$/g,\"\"):e?.toLegacyString?.(),n=_.VY.invokeFunction(t"
+      },
+      "follow": {
+        "type": "function",
+        "source": "function () { [native code] }"
+      }
+    }
+  },
+  "e2eTools": {
+    "own": [
+      "Color",
+      "getCellEditValue",
+      "getValueAndTypeFromCell",
+      "DimensionRange",
+      "GridRange",
+      "getCellsAtRange",
+      "uiRuleToRequestRule"
+    ],
+    "protoNames": [
+      "__defineGetter__",
+      "__defineSetter__",
+      "hasOwnProperty",
+      "__lookupGetter__",
+      "__lookupSetter__",
+      "isPrototypeOf",
+      "propertyIsEnumerable",
+      "toString",
+      "valueOf",
+      "__proto__",
+      "toLocaleString"
+    ],
+    "children": {
+      "Color": {
+        "type": "function",
+        "source": "function t(n,r){(i=e.call(this,n)||this).key=r;var i,o=t._AjP(n);return i.rgba=o.rgba,i.rgb=o.rgb,i}"
+      },
+      "getCellEditValue": {
+        "type": "function",
+        "source": "function U(e,t,n,r,i){var o=r?e.worksheetManager.getSheetBySheetId(r):e.activeSheet,a=i||o?.getCellDataAtPosition(t,n);if(!a)return\"\";switch(a.getType()){case m"
+      },
+      "getValueAndTypeFromCell": {
+        "type": "function",
+        "source": "function H(e,t){if(void 0===t&&(t=e.getType()),t===m.C.Bool||t===m.C.Error||t===m.C.String||t===m.C.Number)return{type:t,value:e.getValue()};if(t===m.C.Formula)"
+      },
+      "DimensionRange": {
+        "type": "function",
+        "source": "function e(e,t,n,r){this.sheetId=e,this.startIndex=t,this.endIndex=n,this.dimensionType=r}"
+      },
+      "GridRange": {
+        "type": "function",
+        "source": "function t(t,n,r,i,o){var a;return a=\"object\"!=typeof t?{sheetId:t,startRowIndex:n,endRowIndex:r,startColIndex:i,endColIndex:o}:t,e.call(this,a)||this}"
+      },
+      "getCellsAtRange": {
+        "type": "function",
+        "source": "function o(e,t,n,i){void 0===n&&(n=()=>!0),void 0===i&&(i=!0),t=(0,r.OL)(t,e);for(var o=[],{startRowIndex:a,endRowIndex:s,startColIndex:l,endColIndex:d}=t,u=a;u"
+      },
+      "uiRuleToRequestRule": {
+        "type": "function",
+        "source": "(e,t)=>{var r=new _.CTCfRuleMsSml09({priority:e.ruleIndex});if(e.booleanCondition){var{conditionType:s}=e.booleanCondition,T=L[s](e);r=new _.CTCfRuleMsSml09({.."
+      }
+    }
+  }
+}

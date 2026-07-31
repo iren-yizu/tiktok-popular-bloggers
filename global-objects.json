@@ -1,0 +1,56 @@
+[
+  {
+    "name": "serverInjectOpendoc",
+    "type": "boolean",
+    "keys": [],
+    "jsonPreview": "true"
+  },
+  {
+    "name": "openDocXhr",
+    "type": "undefined",
+    "value": null
+  },
+  {
+    "name": "SpreadsheetApp",
+    "type": "object",
+    "keys": [
+      "workbook",
+      "mutationApi",
+      "event",
+      "emitter",
+      "sheetStatus",
+      "appConfigInstance",
+      "bigDataService",
+      "view",
+      "login",
+      "messageCenterService",
+      "commitService",
+      "dataCenterService",
+      "undoRedoService",
+      "calculateApi",
+      "_CgX",
+      "formulaCalcService",
+      "behaviorApi",
+      "sheetApiLoader",
+      "tools",
+      "e2eTools"
+    ],
+    "jsonPreview": null
+  },
+  {
+    "name": "SpreadsheetAppInitComplete",
+    "type": "boolean",
+    "keys": [],
+    "jsonPreview": "true"
+  },
+  {
+    "name": "tdocs",
+    "type": "object",
+    "keys": [
+      "environmentType",
+      "platform",
+      "version"
+    ],
+    "jsonPreview": "{\"environmentType\":\"UNKNOW\",\"platform\":\"windows\",\"version\":\"1.109.0\"}"
+  }
+]
