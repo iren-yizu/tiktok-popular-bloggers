@@ -2,46 +2,40 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 const clipQueue = await import('./monitor-clip-queue.mjs').catch(() => ({}));
 
-test('clip queue only includes today successful rows marked for editing', () => {
+test('clip queue maps formula-selected source rows into four target fields', () => {
   assert.equal(typeof clipQueue.clipQueueRecordsFromSource, 'function');
   const ids = {
     account: 'account',
+    nickname: 'nickname',
     profileUrl: 'profileUrl',
     priority: 'priority',
-    viral10k: 'viral10k',
-    viral30k: 'viral30k',
-    viral100k: 'viral100k',
-    date: 'date',
-    runStatus: 'runStatus',
     needsEditing: 'needsEditing',
   };
   const records = [
-    row('r1', 'alpha', 'https://www.tiktok.com/@alpha', '100k，一级', 1, 1, 1, '2026-07-31 00:00:00', '成功', '是'),
-    row('r2', 'beta', 'https://www.tiktok.com/@beta', '30k，二级', 1, 1, 0, '2026-07-31 00:00:00', '待重试', '是'),
-    row('r3', 'gamma', 'https://www.tiktok.com/@gamma', '10k，三级', 1, 0, 0, '2026-07-30 00:00:00', '成功', '是'),
-    row('r4', 'delta', 'https://www.tiktok.com/@delta', '', 0, 0, 0, '2026-07-31 00:00:00', '成功', '否'),
+    row('r1', 'alpha', 'Alpha', 'https://www.tiktok.com/@alpha', '100k，一级优先', '是'),
+    row('r2', 'beta', 'Beta', 'https://www.tiktok.com/@beta', '30k，二级优先', '否'),
   ];
 
-  assert.deepEqual(clipQueue.clipQueueRecordsFromSource(records, ids, '2026-07-31 00:00:00'), [{
+  assert.deepEqual(clipQueue.clipQueueRecordsFromSource(records, ids), [{
     accountId: 'alpha',
+    nickname: 'Alpha',
     profileUrl: 'https://www.tiktok.com/@alpha',
     priority: '100k，一级优先',
   }]);
 });
 
-test('clip queue rejects editing rows without a qualifying viral count', () => {
+test('clip queue rejects editing rows without a formula priority', () => {
   const ids = {
-    account: 'account', profileUrl: 'profileUrl', viral10k: 'viral10k', viral30k: 'viral30k', viral100k: 'viral100k',
-    date: 'date', runStatus: 'runStatus', needsEditing: 'needsEditing',
+    account: 'account', nickname: 'nickname', profileUrl: 'profileUrl', priority: 'priority', needsEditing: 'needsEditing',
   };
-  const records = [row('r5', 'epsilon', 'https://www.tiktok.com/@epsilon', '', 0, 0, 0, '2026-07-31 00:00:00', '成功', '是')];
+  const records = [row('r5', 'epsilon', 'Epsilon', 'https://www.tiktok.com/@epsilon', '', '是')];
 
-  assert.throws(() => clipQueue.clipQueueRecordsFromSource(records, ids, '2026-07-31 00:00:00'), /no qualifying viral count/);
+  assert.throws(() => clipQueue.clipQueueRecordsFromSource(records, ids), /no clip priority/);
 });
 
-function row(recordId, account, profileUrl, priority, viral10k, viral30k, viral100k, date, runStatus, needsEditing) {
+function row(recordId, account, nickname, profileUrl, priority, needsEditing) {
   return {
     recordId,
-    values: { account, profileUrl, priority, viral10k, viral30k, viral100k, date, runStatus, needsEditing },
+    values: { account, nickname, profileUrl, priority, needsEditing },
   };
 }
