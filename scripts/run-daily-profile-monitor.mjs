@@ -1,7 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { readTikTokProfile } from './tiktok-profile-reader.mjs';
-import { rebuildDailyClipQueue } from './monitor-clip-queue.mjs';
 import { failedMetricFields, successfulMetricFields } from './monitor-daily-fields.mjs';
 import { listFields, listRecords, readJsonFile, updateRecord } from './monitor-lark.mjs';
 import { metricsFromVideos, normalizeAccountId } from './monitor-metrics.mjs';
@@ -39,13 +38,8 @@ const { byName } = await listFields(config);
 const ids = {
   seq: fieldId(byName, '序号', true),
   account: fieldId(byName, '原博主id（自填）', true),
-  nickname: fieldId(byName, '昵称（自填）', true),
-  profileUrl: fieldId(byName, '主页链接（自填）', true),
-  viral10k: fieldId(byName, '24h内10k爆款数', true),
-  viral30k: fieldId(byName, '24h内30k爆款数', true),
+  viral50k: fieldId(byName, '24h内50k爆款数', true),
   viral100k: fieldId(byName, '24h内100k爆款数', true),
-  needsEditing: fieldId(byName, '今日是否剪辑', true),
-  priority: fieldId(byName, '剪辑优先级', true),
 };
 const projection = [...new Set(Object.values(ids).filter(Boolean))];
 const records = await listRecords(config, projection);
@@ -97,14 +91,11 @@ for (const result of initialResults) {
   }
   results.push(await refreshRecord(result.record));
 }
-const refreshedRecords = await listRecords(config, projection);
-const clipQueue = await rebuildDailyClipQueue(config, refreshedRecords, ids);
 await writeFile(path.join(runDirectory, 'summary.json'), JSON.stringify(results, null, 2));
 console.log(JSON.stringify({
   runDirectory,
   selected: selectedRecords.length,
   retried: initialResults.filter((result) => result.status === '待重试').length,
   processed: results.length,
-  clipQueue,
   results,
 }, null, 2));

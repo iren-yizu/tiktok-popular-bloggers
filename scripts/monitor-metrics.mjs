@@ -115,6 +115,7 @@ export function metricsFromVideos(videos, timezone) {
   return {
     latestDateTime: latestVideo ? formatDateTime(latestVideo.createdAt, timezone) : null,
     todayVideoCount: recent24.length,
+    viral50kCount: recent24WithPlayCount.filter((video) => video.playCount >= 50000).length,
     viral10kCount,
     viral30kCount,
     viral20kCount: viral10kCount,

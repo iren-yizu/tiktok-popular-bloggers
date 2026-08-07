@@ -22,6 +22,7 @@ test('metrics use internal playCount before profile-card text', () => {
   }], 'Asia/Shanghai');
 
   assert.equal(metrics.todayVideoCount, 1);
+  assert.equal(metrics.viral50kCount, 1);
   assert.equal(metrics.viral10kCount, 1);
   assert.equal(metrics.viral30kCount, 1);
   assert.equal(metrics.viral20kCount, 1);
@@ -39,6 +40,7 @@ test('metrics use TikTok internal createTime before an older video-id timestamp'
   }], 'Asia/Shanghai');
 
   assert.equal(metrics.todayVideoCount, 1);
+  assert.equal(metrics.viral50kCount, 0);
   assert.equal(metrics.viral10kCount, 1);
   assert.equal(metrics.viral30kCount, 0);
 });
