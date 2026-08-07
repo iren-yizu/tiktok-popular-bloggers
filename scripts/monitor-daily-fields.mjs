@@ -6,8 +6,5 @@ export function successfulMetricFields(ids, metrics) {
 }
 
 export function failedMetricFields(ids) {
-  return {
-    [ids.viral50k]: null,
-    [ids.viral100k]: null,
-  };
+  return null;
 }

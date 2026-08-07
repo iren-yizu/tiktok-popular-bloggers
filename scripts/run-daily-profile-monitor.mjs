@@ -73,7 +73,8 @@ async function refreshRecord(record) {
     return { record, seq, accountId, status: '成功', ...metrics };
   } catch (error) {
     const reason = error.message || String(error);
-    await updateRecord(config, record.recordId, failedMetricFields(ids));
+    const fields = failedMetricFields(ids);
+    if (fields) await updateRecord(config, record.recordId, fields);
     return { record, seq, accountId, status: '待重试', reason };
   }
 }

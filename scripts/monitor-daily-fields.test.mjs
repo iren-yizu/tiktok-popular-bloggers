@@ -13,6 +13,6 @@ test('successfulMetricFields writes only the 50k and 100k metrics', () => {
   assert.deepEqual(fields, { 50: 1, 100: 0 });
 });
 
-test('failedMetricFields clears only the 50k and 100k metrics', () => {
-  assert.deepEqual(failedMetricFields(ids), { 50: null, 100: null });
+test('failedMetricFields preserves the last verified metrics', () => {
+  assert.equal(failedMetricFields(ids), null);
 });
