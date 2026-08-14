@@ -43,3 +43,43 @@ test('reads TikTok createTime with detail stats', () => {
     stats: { playCount: 29400 },
   });
 });
+
+test('reads only requested profile video statistics from internal JSON', () => {
+  const raw = JSON.stringify({
+    ItemModule: {
+      '7001': { id: '7001', createTime: '1785000000', stats: { playCount: 52000 } },
+      '7002': { id: '7002', createTime: '1784900000', stats: { playCount: 9000 } },
+    },
+  });
+
+  assert.deepEqual(profileReader.profileVideoDetailsFromUniversalDataText(raw, ['7001']), {
+    '7001': { createTime: 1785000000, stats: { playCount: 52000 } },
+  });
+});
+
+test('reads requested profile video statistics from React props values', () => {
+  const reactPropsValues = [{
+    children: {
+      item: { id: '7003', createTime: '1785000100', stats: { playCount: 88000 } },
+    },
+  }];
+
+  assert.deepEqual(profileReader.profileVideoDetailsFromObjects(reactPropsValues, ['7003']), {
+    '7003': { createTime: 1785000100, stats: { playCount: 88000 } },
+  });
+});
+
+test('uses video detail only when profile JSON has no internal play count', () => {
+  assert.deepEqual(profileReader.videoIdsMissingInternalPlayCount([
+    { videoId: '7001', stats: { playCount: 52000 } },
+    { videoId: '7002' },
+    { videoId: '7003', stats: { playCount: 0 } },
+  ]), ['7002']);
+});
+
+test('does not mark verified videos beyond the detail check limit as incomplete', () => {
+  assert.equal(profileReader.missingStatsBeyondDetailCheckLimit([
+    { videoId: '7001', stats: { playCount: 52000 } },
+    { videoId: '7002', stats: { playCount: 0 } },
+  ], 1), 0);
+});

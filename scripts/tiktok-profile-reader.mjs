@@ -2,9 +2,9 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { connectCdpPage, evaluate, saveScreenshot, wait } from './monitor-cdp.mjs';
 import { videoCreatedAt } from './monitor-metrics.mjs';
-import { videoDetailFromUniversalDataText } from './tiktok-video-detail.mjs';
+import { profileVideoDetailsFromObjects, profileVideoDetailsFromUniversalDataText, videoDetailFromUniversalDataText } from './tiktok-video-detail.mjs';
 
-export { statsFromUniversalDataText, videoDetailFromUniversalDataText } from './tiktok-video-detail.mjs';
+export { profileVideoDetailsFromObjects, profileVideoDetailsFromUniversalDataText, statsFromUniversalDataText, videoDetailFromUniversalDataText } from './tiktok-video-detail.mjs';
 
 function detailExpression(videoId) {
   return `(() => {
@@ -59,6 +59,32 @@ function profileExpression(accountId) {
       videos.push({ href, videoId: href.match(/video\\/(\\d+)/)?.[1] || '',
         text, playText, pinned: /Pinned|\\u7f6e\\u9876|\\u5df2\\u7f6e\\u9876/i.test(text) });
     }
+    const reactPropsValues = [];
+    for (const link of links) {
+      let element = link;
+      for (let parent = 0; element && parent < 5; parent += 1, element = element.parentElement) {
+        for (const key of Object.keys(element)) {
+          if (key.startsWith('__reactProps')) reactPropsValues.push(element[key]);
+        }
+      }
+    }
+    const profileDetailsFromObjects = (${profileVideoDetailsFromObjects.toString()});
+    const reactDetailsByVideoId = profileDetailsFromObjects(reactPropsValues, videos.map((video) => video.videoId));
+    const missingVideoIds = videos.filter((video) => !reactDetailsByVideoId[video.videoId]).map((video) => video.videoId);
+    const raw = document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__')?.textContent || '{}';
+    const universalDetailsByVideoId = missingVideoIds.length > 0
+      ? profileDetailsFromObjects([JSON.parse(raw)], missingVideoIds) : {};
+    const detailsByVideoId = { ...universalDetailsByVideoId, ...reactDetailsByVideoId };
+    const videosWithInternalStats = videos.map((video) => {
+      const detail = detailsByVideoId[video.videoId];
+      return detail ? {
+        ...video,
+        createTime: detail.createTime ?? video.createTime,
+        stats: detail.stats,
+        playCount: Number(detail.stats.playCount),
+        playCountSource: reactDetailsByVideoId[video.videoId] ? 'profile-react-json' : 'profile-json',
+      } : video;
+    });
     const avatarClip = avatar ? (() => {
       const padding = 8;
       const x = Math.max(0, Math.floor(avatar.rect.x - padding));
@@ -76,7 +102,7 @@ function profileExpression(accountId) {
       likeCount: stat('likes-count') || fallback('Likes|\\u8d5e'),
       followingCount: stat('following-count') || fallback('Following|\\u5df2\\u5173\\u6ce8'),
       avatarUrl: avatar?.src || '', avatarAlt: avatar?.alt || '', avatarClip,
-      bodyText: bodyText.slice(0, 2600), videos: videos.slice(0, 96),
+      bodyText: bodyText.slice(0, 2600), videos: videosWithInternalStats.slice(0, 96),
     };
   })()`;
 }
@@ -111,6 +137,17 @@ async function readVideoDetail(cdp, video) {
   return null;
 }
 
+export function videoIdsMissingInternalPlayCount(videos) {
+  return videos.filter((video) => {
+    const playCount = Number(video.playCount ?? video.stats?.playCount);
+    return !Number.isFinite(playCount) || playCount < 0;
+  }).map((video) => video.videoId);
+}
+
+export function missingStatsBeyondDetailCheckLimit(videos, maxChecks) {
+  return videoIdsMissingInternalPlayCount(videos.slice(maxChecks)).length;
+}
+
 async function addRecentVideoStats(cdp, profile, config) {
   const nowMs = Date.now();
   const maxChecks = config.maxRecentVideoDetailChecks || 24;
@@ -122,8 +159,10 @@ async function addRecentVideoStats(cdp, profile, config) {
       return !video.pinned && ageHours >= 0 && ageHours <= 24 + detailGraceHours;
     });
   const recentIndexes = allRecentIndexes.slice(0, maxChecks);
-  let missingStatsCount = Math.max(0, allRecentIndexes.length - recentIndexes.length);
+  let missingStatsCount = missingStatsBeyondDetailCheckLimit(allRecentIndexes.map(({ video }) => video), maxChecks);
+  const missingVideoIds = new Set(videoIdsMissingInternalPlayCount(recentIndexes.map(({ video }) => video)));
   for (const { video, index } of recentIndexes) {
+    if (!missingVideoIds.has(video.videoId)) continue;
     const detail = await readVideoDetail(cdp, video);
     if (detail) videos[index] = {
       ...video, createTime: detail.createTime ?? video.createTime, stats: detail.stats,
