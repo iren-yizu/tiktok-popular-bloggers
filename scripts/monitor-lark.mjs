@@ -97,58 +97,26 @@ export async function listRecords(config, fieldIds) {
   }
 }
 
-export async function updateRecord(config, recordId, fields) {
-  const filePath = path.join(process.cwd(), 'tmp', `monitor-update-${recordId}.json`);
-  const relativePath = path.relative(process.cwd(), filePath);
-  await writeJsonFile(filePath, { update_records: { [recordId]: fields } });
-  await runLark([
-    'base', '+record-batch-update', '--as', 'user',
-    '--base-token', config.baseToken,
-    '--table-id', config.tableId,
-    '--json', `@${relativePath}`,
-  ], 60000);
+export function batchUpdatePayload(updates) {
+  return {
+    update_records: Object.fromEntries(updates.map(({ recordId, fields }) => [recordId, fields])),
+  };
+}
+
+export async function updateRecords(config, updates) {
+  for (const [index, updateBatch] of chunks(updates, 200).entries()) {
+    const filePath = path.join(process.cwd(), 'tmp', `monitor-update-${Date.now()}-${index}.json`);
+    const relativePath = path.relative(process.cwd(), filePath);
+    await writeJsonFile(filePath, batchUpdatePayload(updateBatch));
+    await runLark([
+      'base', '+record-batch-update', '--as', 'user',
+      '--base-token', config.baseToken,
+      '--table-id', config.tableId,
+      '--json', `@${relativePath}`,
+    ], 60000);
+  }
 }
 
 function chunks(items, size) {
   return Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
-}
-
-export async function deleteRecords(config, recordIds) {
-  for (const [index, recordIdList] of chunks(recordIds, 200).entries()) {
-    const filePath = path.join(process.cwd(), 'tmp', `monitor-delete-${Date.now()}-${index}.json`);
-    const relativePath = path.relative(process.cwd(), filePath);
-    await writeJsonFile(filePath, { record_id_list: recordIdList });
-    await runLark([
-      'base', '+record-delete', '--as', 'user', '--yes',
-      '--base-token', config.baseToken,
-      '--table-id', config.tableId,
-      '--json', `@${relativePath}`,
-    ], 60000);
-  }
-}
-
-export async function createRecords(config, records) {
-  for (const [index, createRecords] of chunks(records, 200).entries()) {
-    const filePath = path.join(process.cwd(), 'tmp', `monitor-create-${Date.now()}-${index}.json`);
-    const relativePath = path.relative(process.cwd(), filePath);
-    await writeJsonFile(filePath, { create_records: createRecords });
-    await runLark([
-      'base', '+record-batch-create', '--as', 'user',
-      '--base-token', config.baseToken,
-      '--table-id', config.tableId,
-      '--json', `@${relativePath}`,
-    ], 60000);
-  }
-}
-
-export async function uploadAttachment(config, recordId, fieldId, filePath) {
-  const relativePath = path.relative(process.cwd(), filePath);
-  await runLark([
-    'base', '+record-upload-attachment', '--as', 'user',
-    '--base-token', config.baseToken,
-    '--table-id', config.tableId,
-    '--record-id', recordId,
-    '--field-id', fieldId,
-    '--file', relativePath,
-  ], 90000);
 }

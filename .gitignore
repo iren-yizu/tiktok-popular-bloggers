@@ -1,4 +1,3 @@
 tmp/
-.playwright-mcp/
-config/monitor.config.json
-config/example.config.json
+config/tikhub-monitor.config.json
+mishi.env

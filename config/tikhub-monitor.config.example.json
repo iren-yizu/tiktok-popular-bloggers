@@ -1,0 +1,8 @@
+{
+  "baseToken": "your_feishu_base_token",
+  "tableId": "your_feishu_table_id",
+  "viewId": "your_feishu_view_id",
+  "timezone": "Asia/Shanghai",
+  "maxRecordsPerRun": 300,
+  "tikhubEnvPath": "mishi.env"
+}
