@@ -1,3 +1,29 @@
-tmp/
+# Secrets and machine-specific configuration
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
 config/tikhub-monitor.config.json
-mishi.env
+
+# Dependencies and Python caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage/
+
+# Runtime data and local browser state
+tmp/
+output/
+.opencode/
+.playwright-cli/
+*.log
+speech.wav
+
+# Operating-system files
+.DS_Store
+Thumbs.db

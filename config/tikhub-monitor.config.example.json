@@ -1,8 +1,11 @@
 {
   "baseToken": "your_feishu_base_token",
   "tableId": "your_feishu_table_id",
+  "candidateTableId": "your_feishu_candidate_table_id",
   "viewId": "your_feishu_view_id",
   "timezone": "Asia/Shanghai",
   "maxRecordsPerRun": 300,
+  "tikhubUnitCost": 0,
+  "maxCostMultiplier": 3,
   "tikhubEnvPath": "mishi.env"
 }

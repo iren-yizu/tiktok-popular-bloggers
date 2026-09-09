@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "monitor": "node scripts/run-daily-profile-monitor.mjs --config config/tikhub-monitor.config.json",
-    "check": "node scripts/check-monitor-env.mjs --config config/tikhub-monitor.config.json"
+    "review": "node scripts/run-daily-profile-monitor.mjs --config config/tikhub-monitor.config.json --review",
+    "review:preflight": "node scripts/run-review-preflight.mjs --config config/tikhub-monitor.config.json",
+    "check": "node scripts/check-monitor-env.mjs --config config/tikhub-monitor.config.json",
+    "check:review": "node scripts/check-monitor-env.mjs --config config/tikhub-monitor.config.json --review"
   }
 }
